@@ -26,9 +26,19 @@ setup by mediaSDK install script:
 
      $ cat /etc/profile.d/intel-mediasdk.sh 
      #add libva driver path/name exporting for intel media solution
-     export LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64
-     export LIBVA_DRIVER_NAME=iHD
+     export LIBVA_DRIVERS_PATH=/opt/intel/mediasdk/lib64  #determines the VA-API-driver used
+     export LIBVA_DRIVER_NAME=iHD                         #determines the VA-API-driver used
   
-unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,this one is the closed-sourced ＶＡ-API-driver for intel HD graphic provided by 
-media ＳＤＫ.
+unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,iHD one is the closed-sourced ＶＡ-API-driver for intel HD graphic provided by media ＳＤＫ.
+
+* close-sourced media-SDK requires a special closed-sourced libva version (libva.so.1.9900.0) with new API called vaQueryProcessingRate(). that version must be linked to by symbolic link "/usr/lib64/libva.so.1"
+
+* close-sourced media-SDK has 2 versions, the server(**libmfxhw64-p.so.1.23**) & embeded(**libmfxhw64-p.so.1.24**) versions. 
+* server version targets high-end server CPU(Xeon E3 1200/1500 & 5th 6th Core), so it used AVX instructions to optimize, and it uses libva version **MediaServerStudioEssentials2017R3/SDK2017Production16.5.2/Generic/intel-linux-media_generic_16.5.2-64009_64bit/usr/lib64/libva.so.1.9900.0**
+* embedded version targets low-end Celeron/Atom/Pentium CPU, less instruction sets required. but it requires a special vaCreateSurfaces@VA_API_0.33.0, which exists in  **Unified_3D_MR3.1/intel-linux-ufo-yocto_bxt-16.7.3-64751-ubit-64bit/usr/lib/libva.so.1.9900.0**
+
+
+
+
+
 
