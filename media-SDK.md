@@ -39,7 +39,7 @@ unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,iHD one is the closed-sour
 
  So closed-sourced version is using its own version of libva(v0.99) & VA-API driver(iHD), also two versions of them separately for embedded(low-end CPU) & server(hi-end CPU).
 
-
+**Also, kernel patches on top of 4.4.0 is absolutely necessary for media SDK to work.**
 
 
 
