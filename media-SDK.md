@@ -41,5 +41,52 @@ unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,iHD one is the closed-sour
 
 **Also, kernel patches on top of 4.4.0 is absolutely necessary for media SDK to work.**
 
+How to debug when you are not sure if you are using correct version of LIBVA & VAAPIDriver?
+
+Just use LDD debugging tools ［LD_DEBUG］（http://www.bnikolic.co.uk/blog/linux-ld-debug.html）.
+for example:
+
+        ./__bin/Debug/sample_decode h264 -i xxx.h264
+        [ERROR], sts=MFX_ERR_UNSUPPORTED(-3), Init, m_mfxSession.Init failed at /home/hddls/hdd/tools/MSS/samples-master/samples/sample_decode/src/pipeline_decode.cpp:302
+        [ERROR], sts=MFX_ERR_UNSUPPORTED(-3), main, Pipeline.Init failed at /home/hddls/hdd/tools/MSS/samples-master/samples/sample_decode/src/sample_decode.cpp:719
+
+The [ERROR] message doesn't help too much, we need check the dynamic libraries by add LDD_DEBUG env-varible:
+
+     LD_DEBUG=files ./__bin/Debug/sample_decode h264 -i xxx.h264
+     19926:	file=/opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24 [0];  dynamically loaded by ./__bin/Debug/sample_decode [0]
+     19926:	file=/opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24 [0];  generating link map
+     19926:	  dynamic: 0x00007f5b93efa408  base: 0x00007f5b93511000   size: 0x0000000000a06a20
+     19926:	    entry: 0x00007f5b9353be10  phdr: 0x00007f5b93511040  phnum:                  7
+     19926:	
+     19926:	
+     19926:	file=libva.so.1 [0];  needed by /opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24 [0]
+     19926:	file=libva.so.1 [0];  generating link map
+     19926:	  dynamic: 0x00007f5b9350fda0  base: 0x00007f5b932f1000   size: 0x000000000021faa0
+     19926:	    entry: 0x00007f5b932f38f0  phdr: 0x00007f5b932f1040  phnum:                  7
+     19926:	
+     19926:	/opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24: error: symbol lookup error: undefined symbol: vaQueryProcessingRate (fatal)
+     19926:	
+     19926:	file=/opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24 [0];  destroying link map
+     19926:	file=/opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24 [0];  destroying link map
+     19926:	
+     19926:	file=/opt/yami/vaapi/lib/libva.so.1 [0];  destroying link map
+           
+Now we know few important facts:
+
+1. the sample_decode APP is using **libmfxhw64-p.so.1.24** under correct path
+2. libmfxhw64-p.so.1.24 need **libva.so.1**, but it fails to find symbol **_vaQueryProcessingRate_**
+3. the libva.so.1 linked is under path "/opt/yami/vaapi/lib/" which is the **WRONG** open-source version.
+
+After we fix it by changing LD_LIBRARY_PATH setting we got another error:
+
+      /opt/intel/mediasdk/lib64/libmfxhw64-p.so.1.24: error: relocation error: symbol vaCreateSurfaces, version VA_API_0.33.0 not defined in file libva.so.1 with link time reference (fatal)
+
+Checking the API function by 
+
+       readelf -s /usr/lib64/libva.so.1 | grep vaCreateSurfaces
+       39: 0000000000006ce0    85 FUNC    GLOBAL DEFAULT   11 vaCreateSurfaces@VA_API_0.32.0
+       121: 00000000000049b0   333 FUNC    GLOBAL DEFAULT   11 vaCreateSurfaces@@VA_API_0.34.0
+
+Now its very clear that mfx lib we are using is a embedded version, but the libva supplied is a server-version. 
 
 
