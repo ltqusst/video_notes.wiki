@@ -41,7 +41,7 @@ unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,iHD one is the closed-sour
 
 **Also, kernel patches on top of 4.4.0 is absolutely necessary for media SDK to work.**
 
-How to debug when you are not sure if you are using correct version of LIBVA & VAAPIDriver?
+## How to debug the shared library version problem?
 
 Just use LDD debugging tools ［LD_DEBUG］（http://www.bnikolic.co.uk/blog/linux-ld-debug.html）.
 for example:
@@ -88,5 +88,5 @@ Checking the API function by
        121: 00000000000049b0   333 FUNC    GLOBAL DEFAULT   11 vaCreateSurfaces@@VA_API_0.34.0
 
 Now its very clear that mfx lib we are using is a embedded version, but the libva supplied is a server-version. 
-
+Also note that a file or symbolic link **libva.so.1** is required in search path.
 
