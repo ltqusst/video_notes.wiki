@@ -44,3 +44,10 @@ Its possible to access USB device directly inside UWP application. so its possib
 
 see (https://docs.microsoft.com/en-us/windows/uwp/launch-resume/app-services) and (https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Usb) for detail.
 
+## Is it possible to write UWP application service relying on OpenCL/mediaSDK?
+
+Its possible to call third party DLL from UWP. see (https://docs.microsoft.com/en-us/cpp/cppcx/dlls-c-cx)
+
+## If we use traditional Win32 API, can UWP application using our lib?
+
+Yes, see (https://docs.microsoft.com/en-us/cpp/cppcx/dlls-c-cx)
