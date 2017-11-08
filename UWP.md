@@ -51,3 +51,13 @@ Its possible to call third party DLL from UWP. see (https://docs.microsoft.com/e
 ## If we use traditional Win32 API, can UWP application using our lib?
 
 Yes, see (https://docs.microsoft.com/en-us/cpp/cppcx/dlls-c-cx)
+
+## Conclusion
+
+Despite all those interesting topics above, one constraint we cannot skip is that our customer will develop services that:
+
+   1. run without anybody logging on
+   2. Allow headless operation of machine
+
+which is exactly what Unix daemon or Window service does, UWP? not born for that.
+ 
