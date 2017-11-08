@@ -42,4 +42,5 @@ UWP can call a subset of WIN32 API which do not include service-related API like
 
 Its possible to access USB device directly inside UWP application. so its possible for us to skip writing an Windows service and use UWP app service instead. but our customer also needs to write UWP client to use the service.
 
-see (https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Usb) for detail.
+see (https://docs.microsoft.com/en-us/windows/uwp/launch-resume/app-services) and (https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Usb) for detail.
+
