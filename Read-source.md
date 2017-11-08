@@ -9,3 +9,6 @@ At this time, we need to focus on the task-queue pushing code, because worker th
 
 #### How to make such kind of code easier to read
 We can enqueue the task(function) together with the data to be processed, just like what's done here ［https://github.com/progschj/ThreadPool］
+
+## Helper Member Function 
+Too many helper function also create difficulty for reader, if what's done inside the function is not general enough, we should consider call a well-known lib function or just leave it as multiple line sources.
