@@ -33,9 +33,12 @@ unlike the open-sourced i965/i915 VA-ＡＰＩ-driver,iHD one is the closed-sour
 
 * close-sourced media-SDK requires a special closed-sourced libva version (libva.so.1.9900.0) with new API called vaQueryProcessingRate(). that version must be linked to by symbolic link "/usr/lib64/libva.so.1"
 
-* close-sourced media-SDK has 2 versions, the server(**libmfxhw64-p.so.1.23**) & embeded(**libmfxhw64-p.so.1.24**) versions. 
-* server version targets high-end server CPU(Xeon E3 1200/1500 & 5th 6th Core), so it used AVX instructions to optimize, and it uses libva version **MediaServerStudioEssentials2017R3/SDK2017Production16.5.2/Generic/intel-linux-media_generic_16.5.2-64009_64bit/usr/lib64/libva.so.1.9900.0** (with symbol vaCreateSurfaces@@VA_API_0.34.0)
-* embedded version targets low-end Celeron/Atom/Pentium CPU, less instruction sets required. but it requires a special vaCreateSurfaces@VA_API_0.33.0, which exists in  **Unified_3D_MR3.1/intel-linux-ufo-yocto_bxt-16.7.3-64751-ubit-64bit/usr/lib/libva.so.1.9900.0** (with symbol vaCreateSurfaces@@VA_API_0.33.0)
+| MediaSDK version| Server        | Embedded     |
+|-----------------|---------------|--------------|
+| libmfx          | libmfxhw64-p.so.1.23  | libmfxhw64-p.so.1.24 |
+| HW platform     | Xeon E3 1200/1500 & 5th 6th Core(with AVX) | Celeron/Atom/Pentium CPU |
+| VA_API_version  | vaCreateSurfaces@@VA_API_0.34.0  | vaCreateSurfaces@@VA_API_0.33.0  |
+| libva.so.1 file | MediaServerStudioEssentials2017R3/SDK2017Production16.5.2/Generic/intel-linux-media_generic_16.5.2-64009_64bit/usr/lib64/libva.so.1.9900.0 | Unified_3D_MR3.1/intel-linux-ufo-yocto_bxt-16.7.3-64751-ubit-64bit/usr/lib/libva.so.1.9900.0 |
 
  So closed-sourced version is using its own version of libva(v0.99) & VA-API driver(iHD), also two versions of them separately for embedded(low-end CPU) & server(hi-end CPU).
 
