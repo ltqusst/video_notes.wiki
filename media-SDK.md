@@ -106,3 +106,13 @@ https://software.intel.com/en-us/forums/intel-media-sdk/topic/671210
 
 sudo apt install libgstreamer-plugins-base1.0-dev
 sudo apt install libgstreamer-plugins-bad1.0-dev
+
+## Sharing output buffer with OpenCL
+On Windows:
+
+https://software.intel.com/en-us/articles/sharing-surfaces-between-opencl-and-directx-11-on-intel-processor-graphics
+https://software.intel.com/en-us/articles/opencl-and-intel-media-sdk
+
+On Linux:
+
+https://www.freedesktop.org/wiki/Software/Beignet/howto/libva-buffer-sharing-howto/
