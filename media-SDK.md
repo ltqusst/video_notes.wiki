@@ -93,3 +93,11 @@ Checking the API function by
 Now its very clear that mfx lib we are using is a embedded version, but the libva supplied is a server-version. 
 Also note that a file or symbolic link **libva.so.1** is required in search path.
 
+## Gstreamer plug-in
+
+There is a wonderful implementation:
+
+https://github.com/ishmael1985/gstreamer-media-SDK
+
+
+https://github.com/ishmael1985/gstreamer-media-SDK
