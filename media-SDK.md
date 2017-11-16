@@ -99,5 +99,7 @@ There is a wonderful implementation:
 
 https://github.com/ishmael1985/gstreamer-media-SDK
 
+https://github.com/ph0b/gstreamer-media-SDK
 
-https://github.com/ishmael1985/gstreamer-media-SDK
+https://software.intel.com/en-us/forums/intel-media-sdk/topic/671210
+
