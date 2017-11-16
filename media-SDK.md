@@ -103,3 +103,6 @@ https://github.com/ph0b/gstreamer-media-SDK
 
 https://software.intel.com/en-us/forums/intel-media-sdk/topic/671210
 
+
+sudo apt install libgstreamer-plugins-base1.0-dev
+sudo apt install libgstreamer-plugins-bad1.0-dev
