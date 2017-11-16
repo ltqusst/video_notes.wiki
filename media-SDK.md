@@ -111,6 +111,7 @@ sudo apt install libgstreamer-plugins-bad1.0-dev
 On Windows:
 
 https://software.intel.com/en-us/articles/sharing-surfaces-between-opencl-and-directx-11-on-intel-processor-graphics
+
 https://software.intel.com/en-us/articles/opencl-and-intel-media-sdk
 
 On Linux:
