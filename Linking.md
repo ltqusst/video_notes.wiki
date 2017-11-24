@@ -7,7 +7,9 @@ https://www.technovelty.org/linux/plt-and-got-the-key-to-code-sharing-and-dynami
 https://www.airs.com/blog/archives/39
 
 https://www.airs.com/blog/archives/40
-...
+
+https://stackoverflow.com/questions/6538501/linking-two-shared-libraries-with-some-of-the-same-symbols
+
 
 ### symbol
 
