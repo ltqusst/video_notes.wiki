@@ -1,4 +1,13 @@
-## Assembler & Linker's view
+Thanks to them:
+
+https://reverseengineering.stackexchange.com/questions/1992/what-is-plt-got
+
+https://www.technovelty.org/linux/plt-and-got-the-key-to-code-sharing-and-dynamic-libraries.html
+
+https://www.airs.com/blog/archives/39
+
+https://www.airs.com/blog/archives/40
+...
 
 ### symbol
 
@@ -27,12 +36,17 @@ when the value of symbol is unknown, it's an _undefined_ symbol.
 
 linker will re-assign run-time virtual memory to each section of each object, for example, it needs combine all .data sections from every object into a big .data section. and all .text sections from objs into a big .text sections. relocation allows the referencing still work after the movements. static linker do relocations by modifying contents(portion of instruction code for example).
 
-consider shared library, .so file will be loaded into a single physical memory region and mapped into multiple process's different virtual memory offsets, so it cannot make any assumption on the absolute runtime virtual addresses when referencing other symbols, and at load-time, relocation by modifying code like what static linker does will simply not work because their is only one physical copy of code mapped into different virtual memory locations in multiple processes.
+consider shared library, .so file will be loaded into a single physical memory region and mapped into multiple process's different virtual memory offsets, so it cannot make any assumption on the absolute runtime virtual addresses when referencing other symbols, and at load-time, relocation by modifying code like what static linker does would fail for sure because there is only one physical copy of code, but mapped into different virtual memory locations in multiple processes.
 
 So, for shared library, Position independent code generation is invented (by passing flag **-fPIC** to compiler). few highlights
- 1. use relative addressing (relative to rip register) for internal (within same .so file) references.
- 2. use PLT(Procedure Linkage Table) for external (out of same .so file) references.
+ 1. dynamic linker load all sections of one .so as a whole into a physical memory and shares RO/TEXT sections between all processes requiring them, DATA sections are not shared.
+ 2. all symbols within sections including DATA are internally referenced in a position independent way.
+ 3. use relative addressing (relative to rip register) for internal (within same .so file) references.
+ 4. use PLT(Procedure Linkage Table) for external (out of same .so file) references.
 
+PLT is an indirect jump entry acting as entries of an external symbol, it loads real target address from corresponding GOT(Global Offset Table) entry. GOT is within DATA section so can be/will be modified differently for each processes by dynamic linker.
+
+relocations to be done for .so file can be checked by "readelf -r xxx.so".
 
 ### example
 xxx.cpp
