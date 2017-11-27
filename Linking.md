@@ -10,6 +10,22 @@ https://www.airs.com/blog/archives/40
 
 https://stackoverflow.com/questions/6538501/linking-two-shared-libraries-with-some-of-the-same-symbols
 
+https://www.bottomupcs.com/libraries_and_the_linker.xhtml
+
+### memo
+
+
+* readelf needs **“-W”**, or it will truncate result string
+* objdump can demangle C++ name-mangling into human readable form by option **"-C"**.
+
+|to show  |command1|command2|   |   |
+|---|---|---|---|---|
+|all symbols   |readelf -s|objdump --syms |   |   |
+|dynamic symbols   |readelf --dyn-syms    |objdump -T |   |   |
+|shared lib dependency   |readelf -d   |   |   |   |
+
+
+
 
 ### symbol
 
@@ -182,9 +198,3 @@ Relocation section '.rela.plt' at offset 0x650 contains 1 entries:
 
 ```
 
-
-|   |   |   |   |   |
-|---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
