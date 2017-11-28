@@ -24,7 +24,7 @@ https://www.bottomupcs.com/libraries_and_the_linker.xhtml
 |dynamic symbols   |readelf --dyn-syms    |objdump -T |   |   |
 |shared lib dependency   |readelf -d   |   |   |   |
 
-
+**-Wl,--default-symver** can be used to add symbol version to all executable exported symbols so it won't be dynamic linked by external Dynamic-SO accidentally.
 
 
 ### symbol
